@@ -1,0 +1,471 @@
+#include <iostream>
+#include <string>
+#include <ctime>
+#include <cstdlib>
+using namespace std;
+
+void LimpiarPantalla() {
+#ifdef _WIN32
+    system("cls");
+#else
+    system("clear");
+#endif
+}
+
+void MostrarEncabezado() {
+    LimpiarPantalla();
+    cout << "========================================\n";
+    cout << "        SISTEMA DE AGENDA TELEFONICA    \n";
+    cout << "========================================\n";
+}
+
+void RegresarAlMenu() {
+    string pausa;
+    cout << "\nPresione ENTER para regresar al menu...";
+    getline(cin, pausa);
+}
+
+class Fecha {
+public:
+    int dia;
+    int mes;
+    int anio;
+
+    void IngresarFecha() {
+        cout << "Dia: ";
+        cin >> dia;
+        cout << "Mes: ";
+        cin >> mes;
+        cout << "Anio: ";
+        cin >> anio;
+        cin.ignore(1000, '\n');
+    }
+
+    void Imprimir() {
+        cout << dia << "/" << mes << "/" << anio;
+    }
+};
+
+class Contacto {
+public:
+    string nombre;
+    string correo;
+    string direccion;
+    string numeros[3];
+    int cantidadNumeros;
+    bool bloqueado;
+    bool eliminado;
+    Fecha nacimiento;
+
+    Contacto() {
+        cantidadNumeros = 0;
+        bloqueado = false;
+        eliminado = false;
+    }
+
+    bool Agregar() {
+        cout << "\n--- AGREGAR CONTACTO ---\n";
+        cout << "(Ingrese 0 en el nombre para regresar)\n\n";
+
+        cout << "Nombre completo: ";
+        getline(cin, nombre);
+
+        if (nombre == "0") {
+            return false;
+        }
+
+        cout << "Correo electronico: ";
+        getline(cin, correo);
+
+        cout << "Direccion: ";
+        getline(cin, direccion);
+
+        cout << "Cantidad de telefonos a guardar (1 a 3): ";
+        cin >> cantidadNumeros;
+
+        if (cantidadNumeros < 1 || cantidadNumeros > 3) {
+            cout << "Valor fuera de rango. Se registrara 1 telefono.\n";
+            cantidadNumeros = 1;
+        }
+
+        cin.ignore(1000, '\n');
+
+        for (int i = 0; i < cantidadNumeros; i++) {
+            cout << "Telefono " << i + 1 << ": ";
+            getline(cin, numeros[i]);
+        }
+
+        cout << "Fecha de nacimiento:\n";
+        nacimiento.IngresarFecha();
+
+        bloqueado = false;
+        eliminado = false;
+
+        cout << "\nEl contacto se agrego correctamente.\n";
+        return true;
+    }
+
+    void Mostrar() {
+        cout << "\n----------------------------------------\n";
+        cout << "Nombre completo: " << nombre << endl;
+
+        cout << "Telefonos registrados:\n";
+        for (int i = 0; i < cantidadNumeros; i++) {
+            cout << "  - " << numeros[i] << endl;
+        }
+
+        cout << "Correo electronico: " << correo << endl;
+        cout << "Direccion: " << direccion << endl;
+
+        cout << "Fecha de nacimiento: ";
+        nacimiento.Imprimir();
+        cout << endl;
+
+        cout << "Edad actual: " << CalcularEdad() << " anios\n";
+
+        if (bloqueado)
+            cout << "Estado: Bloqueado\n";
+        else
+            cout << "Estado: Activo\n";
+    }
+
+    int CalcularEdad() {
+        time_t ahora = time(0);
+        tm *fechaActual = localtime(&ahora);
+
+        int anioActual = fechaActual->tm_year + 1900;
+        int mesActual = fechaActual->tm_mon + 1;
+        int diaActual = fechaActual->tm_mday;
+
+        int edad = anioActual - nacimiento.anio;
+
+        if (mesActual < nacimiento.mes ||
+           (mesActual == nacimiento.mes &&
+            diaActual < nacimiento.dia)) {
+            edad--;
+        }
+
+        return edad;
+    }
+
+    bool Buscar(string nombreBuscado) {
+        return nombre == nombreBuscado && !eliminado;
+    }
+
+    void Bloquear() {
+        if (!eliminado) {
+            bloqueado = true;
+            cout << "El contacto ha sido bloqueado.\n";
+        }
+    }
+
+    void Desbloquear() {
+        if (!eliminado) {
+            bloqueado = false;
+            cout << "El contacto ha sido desbloqueado.\n";
+        }
+    }
+
+    void Borrar() {
+        eliminado = true;
+        cout << "El contacto ha sido eliminado.\n";
+    }
+
+    void Modificar() {
+        if (eliminado) {
+            cout << "El contacto no esta disponible.\n";
+            return;
+        }
+
+        cout << "\n--- MODIFICAR CONTACTO ---\n";
+
+        cout << "Nuevo nombre completo: ";
+        getline(cin, nombre);
+
+        cout << "Nuevo correo electronico: ";
+        getline(cin, correo);
+
+        cout << "Nueva direccion: ";
+        getline(cin, direccion);
+
+        cout << "Cantidad de telefonos (1 a 3): ";
+        cin >> cantidadNumeros;
+
+        if (cantidadNumeros < 1 || cantidadNumeros > 3) {
+            cout << "Valor fuera de rango. Se registrara 1 telefono.\n";
+            cantidadNumeros = 1;
+        }
+
+        cin.ignore(1000, '\n');
+
+        for (int i = 0; i < cantidadNumeros; i++) {
+            cout << "Telefono " << i + 1 << ": ";
+            getline(cin, numeros[i]);
+        }
+
+        cout << "Nueva fecha de nacimiento:\n";
+        nacimiento.IngresarFecha();
+
+        cout << "\nDatos del contacto actualizados correctamente.\n";
+    }
+
+    bool CumpleaniosHoy(int diaActual, int mesActual) {
+        return !eliminado &&
+               nacimiento.dia == diaActual &&
+               nacimiento.mes == mesActual;
+    }
+};
+
+class Agenda {
+private:
+    Contacto contactos[100];
+    int cantidad;
+
+public:
+    Agenda() {
+        cantidad = 0;
+    }
+
+    void AgregarContacto() {
+        MostrarEncabezado();
+        if (cantidad >= 100) {
+            cout << "La agenda se encuentra llena.\n";
+            RegresarAlMenu();
+            return;
+        }
+
+        if (contactos[cantidad].Agregar()) {
+            cantidad++;
+        }
+        RegresarAlMenu();
+    }
+
+    int LocalizarContacto(string nombreBuscado) {
+        for (int i = 0; i < cantidad; i++) {
+            if (contactos[i].Buscar(nombreBuscado)) {
+                return i;
+            }
+        }
+
+        return -1;
+    }
+
+    void ModificarContacto() {
+        MostrarEncabezado();
+        string nombreBuscado;
+
+        cout << "\n--- MODIFICAR CONTACTO ---\n";
+        cout << "Nombre del contacto a modificar (o 0 para regresar): ";
+        getline(cin, nombreBuscado);
+
+        if (nombreBuscado == "0") return;
+
+        int posicion = LocalizarContacto(nombreBuscado);
+
+        if (posicion != -1)
+            contactos[posicion].Modificar();
+        else
+            cout << "No se encontro el contacto indicado.\n";
+
+        RegresarAlMenu();
+    }
+
+    void MostrarContactos() {
+        MostrarEncabezado();
+        cout << "\n--- LISTA DE CONTACTOS ---\n";
+
+        bool encontrado = false;
+
+        for (int i = 0; i < cantidad; i++) {
+            if (!contactos[i].eliminado) {
+                contactos[i].Mostrar();
+                encontrado = true;
+            }
+        }
+
+        if (!encontrado)
+            cout << "No existen contactos registrados.\n";
+
+        RegresarAlMenu();
+    }
+
+    void ConsultarContacto() {
+        MostrarEncabezado();
+        string nombreBuscado;
+
+        cout << "\n--- CONSULTAR CONTACTO ---\n";
+        cout << "Nombre del contacto a buscar (o 0 para regresar): ";
+        getline(cin, nombreBuscado);
+
+        if (nombreBuscado == "0") return;
+
+        int posicion = LocalizarContacto(nombreBuscado);
+
+        if (posicion != -1)
+            contactos[posicion].Mostrar();
+        else
+            cout << "No se encontro el contacto indicado.\n";
+
+        RegresarAlMenu();
+    }
+
+    void BorrarContacto() {
+        MostrarEncabezado();
+        string nombreBuscado;
+
+        cout << "\n--- ELIMINAR CONTACTO ---\n";
+        cout << "Nombre del contacto a eliminar (o 0 para regresar): ";
+        getline(cin, nombreBuscado);
+
+        if (nombreBuscado == "0") return;
+
+        int posicion = LocalizarContacto(nombreBuscado);
+
+        if (posicion != -1)
+            contactos[posicion].Borrar();
+        else
+            cout << "No se encontro el contacto indicado.\n";
+
+        RegresarAlMenu();
+    }
+
+    void BloquearContacto() {
+        MostrarEncabezado();
+        string nombreBuscado;
+
+        cout << "\n--- BLOQUEAR CONTACTO ---\n";
+        cout << "Nombre del contacto a bloquear (o 0 para regresar): ";
+        getline(cin, nombreBuscado);
+
+        if (nombreBuscado == "0") return;
+
+        int posicion = LocalizarContacto(nombreBuscado);
+
+        if (posicion != -1)
+            contactos[posicion].Bloquear();
+        else
+            cout << "No se encontro el contacto indicado.\n";
+
+        RegresarAlMenu();
+    }
+
+    void DesbloquearContacto() {
+        MostrarEncabezado();
+        string nombreBuscado;
+
+        cout << "\n--- DESBLOQUEAR CONTACTO ---\n";
+        cout << "Nombre del contacto a desbloquear (o 0 para regresar): ";
+        getline(cin, nombreBuscado);
+
+        if (nombreBuscado == "0") return;
+
+        int posicion = LocalizarContacto(nombreBuscado);
+
+        if (posicion != -1)
+            contactos[posicion].Desbloquear();
+        else
+            cout << "No se encontro el contacto indicado.\n";
+
+        RegresarAlMenu();
+    }
+
+    void VerCumpleaniosHoy() {
+        MostrarEncabezado();
+        time_t ahora = time(0);
+        tm *fechaActual = localtime(&ahora);
+
+        int diaActual = fechaActual->tm_mday;
+        int mesActual = fechaActual->tm_mon + 1;
+
+        cout << "\n--- CUMPLEANIOS DEL DIA DE HOY ---\n";
+        bool encontrado = false;
+
+        for (int i = 0; i < cantidad; i++) {
+            if (contactos[i].CumpleaniosHoy(diaActual, mesActual)) {
+                cout << contactos[i].nombre
+                     << " - Telefono: "
+                     << contactos[i].numeros[0] << endl;
+
+                encontrado = true;
+            }
+        }
+
+        if (!encontrado)
+            cout << "Ningun contacto cumple anios el dia de hoy.\n";
+
+        RegresarAlMenu();
+    }
+
+    void Menu() {
+        int opcion;
+
+        do {
+            MostrarEncabezado();
+            cout << "1) Agregar contacto\n";
+            cout << "2) Modificar contacto\n";
+            cout << "3) Mostrar contactos\n";
+            cout << "4) Eliminar contacto\n";
+            cout << "5) Bloquear contacto\n";
+            cout << "6) Consultar contacto\n";
+            cout << "7) Cumpleanios de hoy\n";
+            cout << "8) Desbloquear contacto\n";
+            cout << "0) Salir\n";
+            cout << "========================================\n";
+            cout << "Seleccione una opcion: ";
+
+            cin >> opcion;
+            cin.ignore(1000, '\n');
+
+            switch (opcion) {
+                case 1:
+                    AgregarContacto();
+                    break;
+
+                case 2:
+                    ModificarContacto();
+                    break;
+
+                case 3:
+                    MostrarContactos();
+                    break;
+
+                case 4:
+                    BorrarContacto();
+                    break;
+
+                case 5:
+                    BloquearContacto();
+                    break;
+
+                case 6:
+                    ConsultarContacto();
+                    break;
+
+                case 7:
+                    VerCumpleaniosHoy();
+                    break;
+
+                case 8:
+                    DesbloquearContacto();
+                    break;
+
+                case 0:
+                    cout << "\nCerrando la agenda...\n";
+                    break;
+
+                default:
+                    cout << "\nOpcion no valida.\n";
+                    RegresarAlMenu();
+            }
+
+        } while (opcion != 0);
+    }
+};
+
+int main() {
+    Agenda miAgenda;
+
+    miAgenda.Menu();
+
+    return 0;
+}
