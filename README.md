@@ -350,7 +350,9 @@ el siguiente sera de la genda
 #### [Ejercicio 100. Gestión dinámica de estudiantes](100%20EJERCICIOS%20DE%20PROGRAMACION%20EN%20C%2B%2B/Ejercicio%20100.%20Gesti%C3%B3n%20din%C3%A1mica%20de%20estudiantes.cpp)
 <img src="https://github.com/Freddychrome/P.O.O-/blob/capturas/CAPTURAS/Ejercicio%20100.%20Gesti%C3%B3n%20din%C3%A1mica%20de%20estudiantes.png?raw=true" alt="Ejercicio 100. Gestión dinámica de estudiantes" width="100%" />
 
+<img width="1493" height="640" alt="03_manejo_de_excepciones" src="https://github.com/user-attachments/assets/b2e372a1-d22b-4a45-9685-826cd1f8bfbc" />
 
+---
 ## Manejo de Excepciones en C++ (4 Ejercicios)
 
 #### [Ejercicio 1. División de números](EJERCICIOS%20DE%20MANEJO%20DE%20EXCEPCIONES%20EN%20C%2B%2B/Ejercicio%201.%20Divisi%C3%B3n%20de%20n%C3%BAmeros.cpp)
@@ -369,6 +371,9 @@ el siguiente sera de la genda
 
 <img src="https://github.com/Freddychrome/P.O.O-/blob/capturas/CAPTURAS%20EXCEPCIONES/Ejercicio%204.%20Calculadora%20b%C3%A1sica.png?raw=true" alt="Ejercicio 4. Calculadora básica" width="100%" />
 
+<img width="1493" height="640" alt="04_sobrecarga_de_operadores_cpp" src="https://github.com/user-attachments/assets/6a431c59-4874-46f3-9080-0d57fe186b75" />
+
+---
 ## Sobrecarga de Operadores en C++ (3 Ejercicios)
 
 #### [Ejercicio 1. Clase Fraccion](EJERCICIOS%20DE%20SOBRECARGA%20DE%20OPERADORES%20EN%20C%2B%2B/Ejercicio%201.%20Clase%20Fraccion.cpp)
@@ -383,7 +388,9 @@ el siguiente sera de la genda
 
 <img src="https://github.com/Freddychrome/P.O.O-/blob/capturas/CAPTURAS%20SOBRECARGA/Ejercicio%203.%20Clase%20persona.png?raw=true" alt="Ejercicio 3. Clase persona" width="100%" />
 
+<img width="1493" height="640" alt="05_cpc_edicion_aniversario_epis" src="https://github.com/user-attachments/assets/58d9f4ad-20de-481f-8126-04389f68c292" />
 
+---
 ## Solucionario de Concurso EPIS 2026 en C++ (8 Problemas: A–H)
 
 #### [Problema A. Red de Laboratorios](SOLUCIONARIO%20DE%20CONCURSO%20EPIS%202026%20EN%20C%2B%2B/Problema%20A.%20Red%20de%20Laboratorios.cpp)
