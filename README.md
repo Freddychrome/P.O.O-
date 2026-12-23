@@ -21,3 +21,5 @@ el siguiente sera de la genda
 <img width="1919" height="592" alt="Captura de pantalla 2026-10-18 113507" src="https://github.com/user-attachments/assets/cc5377ba-22a2-4e0b-a012-fdac79d43e96" />
 <img width="1903" height="610" alt="Captura de pantalla 2026-10-18 113536" src="https://github.com/user-attachments/assets/cdfe5e12-bb0c-4663-a62e-dbc8c14e0bf2" />
 <img width="1919" height="603" alt="Captura de pantalla 2026-10-18 113545" src="https://github.com/user-attachments/assets/e015e841-3e53-44d3-b8f1-0c8bdeb7bb6e" />
+<img width="1493" height="640" alt="Segunda Unidad" src="https://github.com/user-attachments/assets/99c98e69-7ccb-4dfe-a4ea-2e4956c676ad" />
+<img width="2986" height="1280" alt="primera actividad" src="https://github.com/user-attachments/assets/38ccc706-3056-4e7e-95b7-a714bc8d7250" />
